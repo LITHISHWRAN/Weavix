@@ -1,7 +1,7 @@
 {
-  "name": "@contextforge/core",
+  "name": "@weavix/core",
   "version": "0.1.0",
-  "description": "Core AST parser, dependency graph store, and file watcher for ContextForge",
+  "description": "Core AST parser, dependency graph store, and file watcher for Weavix",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

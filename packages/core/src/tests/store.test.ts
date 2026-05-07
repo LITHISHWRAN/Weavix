@@ -9,7 +9,7 @@ let dbPath: string;
 let store: GraphStore;
 
 beforeEach(() => {
-  tempDir = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'contextforge-test-'));
+  tempDir = fs.mkdtempSync(nodePath.join(os.tmpdir(), 'weavix-test-'));
   dbPath = nodePath.join(tempDir, 'test.db');
   store = new GraphStore(dbPath);
 });

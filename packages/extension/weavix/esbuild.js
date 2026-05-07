@@ -35,7 +35,16 @@ async function main() {
 		sourcesContent: false,
 		platform: 'node',
 		outfile: 'dist/extension.js',
-		external: ['vscode'],
+		external: [
+			'vscode',
+			// Native Node addons — cannot be bundled, must be present in node_modules at runtime
+			'better-sqlite3',
+			'tree-sitter',
+			'tree-sitter-typescript',
+			'tree-sitter-javascript',
+			'tree-sitter-python',
+			'onnxruntime-node',
+		],
 		logLevel: 'silent',
 		plugins: [
 			/* add to the end of plugins array */

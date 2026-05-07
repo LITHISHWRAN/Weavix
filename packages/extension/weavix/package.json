@@ -1,23 +1,78 @@
 {
-  "name": "weavix",
-  "displayName": "weavix",
-  "description": "A local-first VS Code extension that intelligently selects the minimal, dependency-complete code context for LLM tasks using AST analysis and graph-based ranking, reducing token usage and improving response accuracy.",
-  "version": "0.0.1",
+  "name": "contextforge",
+  "displayName": "ContextForge",
+  "description": "Intelligently selects the minimal, dependency-complete code context for LLM tasks using AST analysis and graph-based ranking.",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.118.0"
   },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
+  "categories": ["Other"],
+  "keywords": ["AI", "context", "LLM", "code", "AST"],
+  "activationEvents": ["onStartupFinished"],
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "weavix.helloWorld",
-        "title": "Hello World"
+        "command": "contextforge.query",
+        "title": "ContextForge: Query Context",
+        "icon": "$(search)"
+      },
+      {
+        "command": "contextforge.showBudget",
+        "title": "ContextForge: Show Token Budget",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "contextforge.exportBundle",
+        "title": "ContextForge: Export Bundle to Clipboard",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "contextforge.rebuildIndex",
+        "title": "ContextForge: Rebuild Index",
+        "icon": "$(refresh)"
       }
-    ]
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "contextforge-sidebar",
+          "title": "ContextForge",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "contextforge-sidebar": [
+        {
+          "type": "webview",
+          "id": "contextforge.budgetView",
+          "name": "Token Budget",
+          "contextualTitle": "ContextForge Token Budget"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ContextForge",
+      "properties": {
+        "contextforge.tokenBudget": {
+          "type": "number",
+          "default": 8000,
+          "description": "Default token budget for context bundles."
+        },
+        "contextforge.indexIgnorePatterns": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["**/node_modules/**", "**/dist/**", "**/.git/**"],
+          "description": "Glob patterns to exclude from the workspace index."
+        },
+        "contextforge.embeddingModel": {
+          "type": "string",
+          "default": "bge-small-en-v1.5",
+          "description": "Embedding model name used for semantic search."
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "pnpm run package",
@@ -32,6 +87,9 @@
     "check-types": "tsc --noEmit",
     "lint": "eslint src",
     "test": "vscode-test"
+  },
+  "dependencies": {
+    "@weavix/core": "workspace:*"
   },
   "devDependencies": {
     "@types/vscode": "^1.118.0",

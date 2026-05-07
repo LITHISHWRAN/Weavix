@@ -1,0 +1,17 @@
+{
+  "name": "@weavix/graph-core",
+  "version": "0.1.0",
+  "description": "Rust/WASM hot-path graph operations for Weavix",
+  "main": "./pkg/graph_core.js",
+  "types": "./pkg/graph_core.d.ts",
+  "scripts": {
+    "build": "bash build.sh",
+    "postinstall": "bash build.sh"
+  },
+  "files": [
+    "pkg/",
+    "src/",
+    "Cargo.toml",
+    "build.sh"
+  ]
+}

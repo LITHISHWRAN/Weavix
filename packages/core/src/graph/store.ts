@@ -52,7 +52,7 @@ export class GraphStore {
   private readonly db: DB;
 
   constructor(dbPath?: string) {
-    const resolvedPath = dbPath ?? nodePath.join(os.homedir(), '.contextforge', 'graph.db');
+    const resolvedPath = dbPath ?? nodePath.join(os.homedir(), '.weavix', 'graph.db');
     fs.mkdirSync(nodePath.dirname(resolvedPath), { recursive: true });
 
     this.db = new Database(resolvedPath);
@@ -208,6 +208,18 @@ export class GraphStore {
            model_version = excluded.model_version`,
       )
       .run(filePath, vector, modelVersion);
+  }
+
+  getAllEmbeddings(): EmbeddingRow[] {
+    return this.db
+      .prepare<[], EmbeddingRow>(`SELECT id, file_path, vector, model_version FROM embeddings`)
+      .all();
+  }
+
+  getAllEdges(): EdgeRow[] {
+    return this.db
+      .prepare<[], EdgeRow>(`SELECT id, source_path, target_path, edge_type, symbols FROM edges`)
+      .all();
   }
 
   getStats(): GraphStats {
